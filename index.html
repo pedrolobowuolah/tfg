@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TFG - La Economia Circular en Espana | Universidad de Sevilla</title>
+    <style>
+        :root {
+            --us-red: #9E1C34;
+            --us-red-dark: #7A1528;
+            --us-gold: #C8A951;
+            --us-gold-light: #E8D9A0;
+            --text-dark: #1a1a2e;
+            --text-body: #2d2d44;
+            --bg-light: #fafaf8;
+            --bg-section: #f5f3ef;
+            --border-light: #e0ddd5;
+            --accent-green: #2d6a4f;
+            --accent-blue: #1d3557;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            color: var(--text-body);
+            background: var(--bg-light);
+            line-height: 1.8;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--us-red) 0%, var(--us-red-dark) 100%);
+            color: white;
+            padding: 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+        }
+
+        .header-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .logo-svg {
+            width: 50px;
+            height: 50px;
+            flex-shrink: 0;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-text .university {
+            font-size: 1.1rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .logo-text .faculty {
+            font-size: 0.78rem;
+            opacity: 0.85;
+            font-style: italic;
+        }
+
+        .header-badge {
+            background: var(--us-gold);
+            color: var(--us-red-dark);
+            padding: 6px 18px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* Navigation */
+        .nav {
+            background: var(--us-red-dark);
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .nav-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: flex;
+            gap: 0;
+            overflow-x: auto;
+        }
+
+        .nav a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            padding: 10px 18px;
+            font-size: 0.82rem;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            white-space: nowrap;
+            transition: all 0.2s;
+            border-bottom: 2px solid transparent;
+        }
+
+        .nav a:hover, .nav a.active {
+            color: white;
+            background: rgba(255,255,255,0.08);
+            border-bottom-color: var(--us-gold);
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(160deg, var(--text-dark) 0%, #16213e 50%, var(--accent-blue) 100%);
+            color: white;
+            padding: 80px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Ccircle cx='200' cy='200' r='150' fill='none' stroke='rgba(200,169,81,0.08)' stroke-width='2'/%3E%3Ccircle cx='200' cy='200' r='120' fill='none' stroke='rgba(200,169,81,0.06)' stroke-width='2'/%3E%3Ccircle cx='200' cy='200' r='90' fill='none' stroke='rgba(200,169,81,0.04)' stroke-width='2'/%3E%3Cpath d='M200 50 A150 150 0 0 1 350 200' fill='none' stroke='rgba(200,169,81,0.12)' stroke-width='3'/%3E%3Cpath d='M350 200 A150 150 0 0 1 200 350' fill='none' stroke='rgba(45,106,79,0.12)' stroke-width='3'/%3E%3Cpath d='M200 350 A150 150 0 0 1 50 200' fill='none' stroke='rgba(200,169,81,0.12)' stroke-width='3'/%3E%3Cpath d='M50 200 A150 150 0 0 1 200 50' fill='none' stroke='rgba(45,106,79,0.12)' stroke-width='3'/%3E%3C/svg%3E") center/400px repeat;
+            opacity: 0.5;
+        }
+
+        .hero-content {
+            position: relative;
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        .hero-label {
+            display: inline-block;
+            background: var(--us-red);
+            color: white;
+            padding: 6px 20px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 {
+            font-size: 2.6rem;
+            line-height: 1.25;
+            margin-bottom: 16px;
+            font-weight: 700;
+        }
+
+        .hero h1 span {
+            color: var(--us-gold);
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            opacity: 0.8;
+            margin-bottom: 32px;
+            font-style: italic;
+        }
+
+        .hero-meta {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            font-size: 0.85rem;
+            opacity: 0.7;
+        }
+
+        .hero-meta span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Main layout */
+        .main-wrapper {
+            display: flex;
+            max-width: 1400px;
+            margin: 0 auto;
+            gap: 0;
+        }
+
+        /* Sidebar TOC */
+        .sidebar {
+            width: 280px;
+            flex-shrink: 0;
+            background: white;
+            border-right: 1px solid var(--border-light);
+            padding: 30px 20px;
+            position: sticky;
+            top: 90px;
+            height: calc(100vh - 90px);
+            overflow-y: auto;
+        }
+
+        .sidebar h3 {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--us-red);
+            margin-bottom: 16px;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--us-gold-light);
+        }
+
+        .toc-list {
+            list-style: none;
+        }
+
+        .toc-list li {
+            margin-bottom: 2px;
+        }
+
+        .toc-list a {
+            display: block;
+            padding: 6px 10px;
+            color: var(--text-body);
+            text-decoration: none;
+            font-size: 0.82rem;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            border-radius: 4px;
+            transition: all 0.2s;
+            line-height: 1.4;
+        }
+
+        .toc-list a:hover {
+            background: var(--bg-section);
+            color: var(--us-red);
+        }
+
+        .toc-list .toc-sub {
+            padding-left: 20px;
+            font-size: 0.78rem;
+            opacity: 0.8;
+        }
+
+        /* Content */
+        .content {
+            flex: 1;
+            min-width: 0;
+            padding: 50px 60px;
+        }
+
+        .section {
+            margin-bottom: 60px;
+            scroll-margin-top: 100px;
+        }
+
+        .section-number {
+            display: inline-block;
+            background: var(--us-red);
+            color: white;
+            width: 36px;
+            height: 36px;
+            line-height: 36px;
+            text-align: center;
+            border-radius: 50%;
+            font-size: 0.9rem;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            font-weight: bold;
+            margin-right: 12px;
+            vertical-align: middle;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            color: var(--text-dark);
+            margin-bottom: 24px;
+            padding-bottom: 12px;
+            border-bottom: 3px solid var(--us-gold);
+            line-height: 1.3;
+        }
+
+        h3 {
+            font-size: 1.3rem;
+            color: var(--us-red-dark);
+            margin: 32px 0 16px;
+        }
+
+        h4 {
+            font-size: 1.05rem;
+            color: var(--accent-blue);
+            margin: 24px 0 12px;
+        }
+
+        p {
+            margin-bottom: 16px;
+            text-align: justify;
+            hyphens: auto;
+        }
+
+        /* Tables */
+        .table-container {
+            overflow-x: auto;
+            margin: 24px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        thead th {
+            background: var(--us-red);
+            color: white;
+            padding: 12px 16px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        tbody td {
+            padding: 10px 16px;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        tbody tr:nth-child(even) {
+            background: var(--bg-section);
+        }
+
+        tbody tr:hover {
+            background: var(--us-gold-light);
+        }
+
+        .table-caption {
+            font-size: 0.82rem;
+            color: #666;
+            font-style: italic;
+            text-align: center;
+            margin-top: 8px;
+        }
+
+        /* Info boxes */
+        .info-box {
+            background: linear-gradient(135deg, #f0f7f4 0%, #e8f4ec 100%);
+            border-left: 4px solid var(--accent-green);
+            padding: 20px 24px;
+            margin: 24px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .info-box.warning {
+            background: linear-gradient(135deg, #fef9ef 0%, #fdf3e0 100%);
+            border-left-color: #e67e22;
+        }
+
+        .info-box.danger {
+            background: linear-gradient(135deg, #fef0f0 0%, #fde8e8 100%);
+            border-left-color: var(--us-red);
+        }
+
+        .info-box h4 {
+            margin-top: 0;
+            margin-bottom: 8px;
+        }
+
+        /* Stats cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin: 24px 0;
+        }
+
+        .stat-card {
+            background: white;
+            border: 1px solid var(--border-light);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            transition: transform 0.2s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+        }
+
+        .stat-value {
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: var(--us-red);
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        .stat-label {
+            font-size: 0.82rem;
+            color: #666;
+            margin-top: 4px;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        .stat-card.green .stat-value { color: var(--accent-green); }
+        .stat-card.blue .stat-value { color: var(--accent-blue); }
+        .stat-card.gold .stat-value { color: #b8860b; }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 40px;
+            margin: 30px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 14px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(to bottom, var(--us-red), var(--us-gold), var(--accent-green));
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 24px;
+            padding: 16px 20px;
+            background: white;
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            box-shadow: 0 1px 6px rgba(0,0,0,0.04);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -33px;
+            top: 20px;
+            width: 12px;
+            height: 12px;
+            background: var(--us-red);
+            border: 3px solid white;
+            border-radius: 50%;
+            box-shadow: 0 0 0 2px var(--us-red);
+        }
+
+        .timeline-year {
+            display: inline-block;
+            background: var(--us-red);
+            color: white;
+            padding: 2px 12px;
+            border-radius: 4px;
+            font-size: 0.82rem;
+            font-weight: bold;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            margin-bottom: 6px;
+        }
+
+        .timeline-text {
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        /* R hierarchy */
+        .r-hierarchy {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin: 24px 0;
+        }
+
+        .r-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            font-size: 0.88rem;
+            transition: transform 0.2s;
+        }
+
+        .r-item:hover {
+            transform: translateX(4px);
+        }
+
+        .r-badge {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            font-size: 0.8rem;
+            flex-shrink: 0;
+        }
+
+        .r-item.high { background: #e8f5e9; }
+        .r-item.high .r-badge { background: #2e7d32; }
+        .r-item.mid { background: #fff8e1; }
+        .r-item.mid .r-badge { background: #f9a825; }
+        .r-item.low { background: #fce4ec; }
+        .r-item.low .r-badge { background: #c62828; }
+
+        .r-name { font-weight: 600; min-width: 200px; }
+        .r-desc { color: #555; }
+
+        /* Lists */
+        ul, ol {
+            margin: 12px 0 16px 24px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        /* Blockquote */
+        blockquote {
+            border-left: 4px solid var(--us-gold);
+            padding: 16px 24px;
+            margin: 24px 0;
+            background: var(--bg-section);
+            font-style: italic;
+            border-radius: 0 8px 8px 0;
+        }
+
+        /* Comparison boxes */
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 24px 0;
+        }
+
+        .comparison-box {
+            padding: 24px;
+            border-radius: 10px;
+            border: 1px solid var(--border-light);
+        }
+
+        .comparison-box.positive {
+            background: linear-gradient(135deg, #f0f7f4 0%, #e8f4ec 100%);
+            border-color: #a5d6a7;
+        }
+
+        .comparison-box.negative {
+            background: linear-gradient(135deg, #fef0f0 0%, #fde8e8 100%);
+            border-color: #ef9a9a;
+        }
+
+        .comparison-box h4 {
+            margin-top: 0;
+        }
+
+        /* Bibliography */
+        .bib-list {
+            list-style: none;
+            margin-left: 0;
+        }
+
+        .bib-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid var(--border-light);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .bib-list li:last-child {
+            border-bottom: none;
+        }
+
+        .bib-tag {
+            display: inline-block;
+            background: var(--bg-section);
+            color: var(--us-red);
+            padding: 1px 8px;
+            border-radius: 3px;
+            font-size: 0.72rem;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-right: 6px;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--text-dark);
+            color: rgba(255,255,255,0.7);
+            padding: 40px;
+            text-align: center;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            font-size: 0.85rem;
+        }
+
+        .footer-logo {
+            margin-bottom: 16px;
+        }
+
+        .footer strong {
+            color: white;
+        }
+
+        .footer-links {
+            margin-top: 12px;
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--us-gold);
+            text-decoration: none;
+        }
+
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+
+        /* Progress bar */
+        .progress-bar-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            z-index: 9999;
+            background: transparent;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: var(--us-gold);
+            width: 0%;
+            transition: width 0.1s;
+        }
+
+        /* Back to top */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 44px;
+            height: 44px;
+            background: var(--us-red);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            opacity: 0;
+            transition: opacity 0.3s;
+            z-index: 999;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+        }
+
+        .back-to-top:hover {
+            background: var(--us-red-dark);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .sidebar { display: none; }
+            .content { padding: 30px 24px; }
+            .hero h1 { font-size: 2rem; }
+            .hero { padding: 50px 24px; }
+            .comparison { grid-template-columns: 1fr; }
+            .header-top { padding: 10px 20px; }
+            .nav-inner { padding: 0 20px; }
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 1.5rem; }
+            .hero-meta { flex-direction: column; gap: 8px; }
+            .stats-grid { grid-template-columns: 1fr 1fr; }
+            .header-badge { display: none; }
+            .r-name { min-width: auto; }
+            .r-item { flex-wrap: wrap; }
+        }
+
+        /* Print styles */
+        @media print {
+            .header, .nav, .sidebar, .back-to-top, .progress-bar-container { display: none; }
+            .content { padding: 20px; }
+            .hero { padding: 30px; background: white; color: black; }
+            .hero h1 { color: var(--us-red); }
+            .hero h1 span { color: var(--text-dark); }
+            body { font-size: 11pt; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Progress bar -->
+<div class="progress-bar-container">
+    <div class="progress-bar" id="progressBar"></div>
+</div>
+
+<!-- Header -->
+<header class="header">
+    <div class="header-top">
+        <div class="logo-container">
+            <svg class="logo-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="50" cy="50" r="46" fill="none" stroke="white" stroke-width="2"/>
+                <circle cx="50" cy="50" r="40" fill="none" stroke="rgba(200,169,81,0.6)" stroke-width="1"/>
+                <text x="50" y="42" text-anchor="middle" font-size="28" font-weight="bold" fill="white" font-family="serif">US</text>
+                <text x="50" y="60" text-anchor="middle" font-size="8" fill="rgba(255,255,255,0.8)" font-family="sans-serif" letter-spacing="1">SEVILLA</text>
+                <line x1="20" y1="48" x2="38" y2="48" stroke="rgba(200,169,81,0.5)" stroke-width="1"/>
+                <line x1="62" y1="48" x2="80" y2="48" stroke="rgba(200,169,81,0.5)" stroke-width="1"/>
+            </svg>
+            <div class="logo-text">
+                <span class="university">Universidad de Sevilla</span>
+                <span class="faculty">Facultad de Ciencias Economicas y Empresariales</span>
+            </div>
+        </div>
+        <span class="header-badge">Trabajo de Fin de Grado</span>
+    </div>
+    <nav class="nav">
+        <div class="nav-inner">
+            <a href="#introduccion">Introduccion</a>
+            <a href="#evolucion">Evolucion historica</a>
+            <a href="#legislacion">Marco legislativo</a>
+            <a href="#conclusiones">Conclusiones</a>
+            <a href="#bibliografia">Bibliografia</a>
+            <a href="#cronologia">Cronologia</a>
+        </div>
+    </nav>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+    <div class="hero-content">
+        <span class="hero-label">Trabajo de Fin de Grado 2025-2026</span>
+        <h1>La Economia Circular en Espana:<br><span>Evolucion Historica, Legislacion y Desafios</span></h1>
+        <p class="hero-subtitle">(2000-2026)</p>
+        <div class="hero-meta">
+            <span>Universidad de Sevilla</span>
+            <span>Fac. Ciencias Economicas y Empresariales</span>
+            <span>Curso 2025-2026</span>
+        </div>
+    </div>
+</section>
+
+<!-- Main wrapper -->
+<div class="main-wrapper">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h3>Indice de contenidos</h3>
+        <ul class="toc-list">
+            <li><a href="#introduccion">1. Introduccion</a></li>
+            <li><a href="#lineal-vs-circular" class="toc-sub">1.1. Lineal vs. Circular</a></li>
+            <li><a href="#precursores" class="toc-sub">1.2. Precursores</a></li>
+            <li><a href="#jerarquia-rs" class="toc-sub">1.3. Jerarquia de las Rs</a></li>
+            <li><a href="#modelos" class="toc-sub">1.4. Modelos teoricos</a></li>
+            <li><a href="#relevancia" class="toc-sub">1.5. Relevancia global</a></li>
+            <li><a href="#evolucion">2. Evolucion historica</a></li>
+            <li><a href="#noventa" class="toc-sub">2.1. Decada de los 90</a></li>
+            <li><a href="#consolidacion" class="toc-sub">2.2. Consolidacion 2000-2010</a></li>
+            <li><a href="#aceleracion" class="toc-sub">2.3. Aceleracion 2010-2020</a></li>
+            <li><a href="#transformadora" class="toc-sub">2.4. Legislacion 2020-2026</a></li>
+            <li><a href="#sectores" class="toc-sub">2.5. Sectores industriales</a></li>
+            <li><a href="#ccaa" class="toc-sub">2.6. Comunidades autonomas</a></li>
+            <li><a href="#datos" class="toc-sub">2.7. Datos clave</a></li>
+            <li><a href="#legislacion">3. Marco legislativo</a></li>
+            <li><a href="#leg-eu" class="toc-sub">3.1. Legislacion europea</a></li>
+            <li><a href="#leg-es" class="toc-sub">3.2. Legislacion espanola</a></li>
+            <li><a href="#cumplimiento" class="toc-sub">3.3. Cumplimiento</a></li>
+            <li><a href="#conclusiones">4. Conclusiones</a></li>
+            <li><a href="#bibliografia">5. Bibliografia</a></li>
+            <li><a href="#cronologia">Anexo: Cronologia</a></li>
+        </ul>
+    </aside>
+
+    <!-- Content -->
+    <main class="content">
+
+        <!-- SECCION 1: INTRODUCCION -->
+        <section class="section" id="introduccion">
+            <h2><span class="section-number">1</span> Introduccion: Concepto y Fundamentos de la Economia Circular</h2>
+
+            <p>La economia circular constituye uno de los paradigmas mas relevantes del siglo XXI en materia de sostenibilidad economica y medioambiental. Frente al modelo lineal de produccion y consumo que ha dominado la actividad industrial desde la Revolucion Industrial &mdash;basado en el esquema &laquo;extraer, producir, usar y desechar&raquo;&mdash;, la economia circular propone un <strong>sistema restaurativo y regenerativo por diseno</strong>, en el que los materiales, productos y componentes se mantienen en circulacion al mayor valor posible durante el mayor tiempo posible.</p>
+
+            <p>El presente Trabajo de Fin de Grado tiene como objetivo analizar la evolucion historica de la economia circular en Espana a lo largo de las tres ultimas decadas, examinando las medidas adoptadas, la transformacion de los principales sectores industriales, el marco legislativo vigente y los desafios pendientes.</p>
+
+            <h3 id="lineal-vs-circular">1.1. Economia lineal frente a economia circular</h3>
+
+            <p>La economia lineal sigue un modelo unidireccional conocido como &laquo;extraer - producir - usar - desechar&raquo; (<em>take - make - dispose</em>). La economia circular, por el contrario, es un modelo economico restaurativo y regenerativo por diseno e intencion. Segun la definicion de la Ellen MacArthur Foundation, se rige por tres principios fundamentales:</p>
+            <ol>
+                <li>Eliminar residuos y contaminacion desde el diseno</li>
+                <li>Circular productos y materiales a su valor mas alto</li>
+                <li>Regenerar los sistemas naturales</li>
+            </ol>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Aspecto</th>
+                            <th>Economia lineal</th>
+                            <th>Economia circular</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Flujo de materiales</td><td>Unidireccional (cuna a tumba)</td><td>Ciclico (cuna a cuna)</td></tr>
+                        <tr><td>Gestion de residuos</td><td>Subproducto inevitable</td><td>Se eliminan por diseno</td></tr>
+                        <tr><td>Objetivo principal</td><td>Maximizar produccion y beneficio</td><td>Sostenibilidad y regeneracion</td></tr>
+                        <tr><td>Uso de recursos</td><td>Extraccion continua de recursos virgenes</td><td>Reutilizacion y recuperacion</td></tr>
+                        <tr><td>Relacion con la naturaleza</td><td>Explotacion extractiva</td><td>Restauracion y regeneracion</td></tr>
+                    </tbody>
+                </table>
+                <p class="table-caption">Tabla 1. Comparativa entre economia lineal y economia circular. Elaboracion propia.</p>
+            </div>
+
+            <h3 id="precursores">1.2. Precursores y fundadores del concepto</h3>
+
+            <h4>Kenneth Boulding (1966)</h4>
+            <p>El economista britanico-estadounidense Kenneth E. Boulding sento las bases conceptuales de la economia circular con su ensayo <em>The Economics of the Coming Spaceship Earth</em>. Contrapuso la &laquo;economia del vaquero&raquo; (comportamiento explotador) y la &laquo;economia del astronauta&raquo; (sistema ecologico ciclico).</p>
+
+            <h4>Walter Stahel (1976)</h4>
+            <p>El arquitecto suizo Walter R. Stahel es considerado el &laquo;padre&raquo; de la economia circular. En 1976 esbozo la vision de una economia en bucles (<em>economy in loops</em>). A finales de los setenta acuno la expresion &laquo;Cradle to Cradle&raquo; y en 1982 fundo el Product-Life Institute en Ginebra.</p>
+
+            <h4>Pearce y Turner (1990)</h4>
+            <p>Estos economistas ambientales utilizaron por primera vez el termino &laquo;circular economy&raquo; en su obra <em>Economics of Natural Resources and the Environment</em>, argumentando que la economia es un sistema cerrado y circular.</p>
+
+            <h4>McDonough y Braungart (2002)</h4>
+            <p>Publicaron <em>Cradle to Cradle: Remaking the Way We Make Things</em>, proponiendo un cambio del modelo &laquo;de la cuna a la tumba&raquo; a uno &laquo;de la cuna a la cuna&raquo;, distinguiendo entre nutrientes biologicos y nutrientes tecnicos.</p>
+
+            <h4>Ellen MacArthur Foundation (2010)</h4>
+            <p>Fundada por la navegante Dame Ellen MacArthur, se ha convertido en el principal catalizador global de la economia circular. Ha atraido a mas de 1.000 empresas y ha sido reconocida por la ONU como colaborador clave del Programa de Medio Ambiente.</p>
+
+            <h3 id="jerarquia-rs">1.3. Principios fundamentales: la jerarquia de las Rs</h3>
+
+            <p>Desde las 3R originales (Reducir, Reutilizar, Reciclar), el modelo ha evolucionado hasta un marco de <strong>10R</strong> que jerarquiza las estrategias circulares:</p>
+
+            <div class="r-hierarchy">
+                <div class="r-item high"><span class="r-badge">R0</span><span class="r-name">Rechazar (Refuse)</span><span class="r-desc">No adquirir o usar un producto; hacerlo redundante</span></div>
+                <div class="r-item high"><span class="r-badge">R1</span><span class="r-name">Repensar (Rethink)</span><span class="r-desc">Intensificar el uso del producto (compartir, alquilar)</span></div>
+                <div class="r-item high"><span class="r-badge">R2</span><span class="r-name">Reducir (Reduce)</span><span class="r-desc">Aumentar eficiencia; consumir menos recursos</span></div>
+                <div class="r-item mid"><span class="r-badge">R3</span><span class="r-name">Reutilizar (Reuse)</span><span class="r-desc">Reutilizacion del producto por otro usuario</span></div>
+                <div class="r-item mid"><span class="r-badge">R4</span><span class="r-name">Reparar (Repair)</span><span class="r-desc">Mantenimiento y reparacion de productos defectuosos</span></div>
+                <div class="r-item mid"><span class="r-badge">R5</span><span class="r-name">Reacondicionar (Refurbish)</span><span class="r-desc">Restaurar un producto viejo a buen estado</span></div>
+                <div class="r-item mid"><span class="r-badge">R6</span><span class="r-name">Refabricar (Remanufacture)</span><span class="r-desc">Usar partes del producto en uno nuevo con misma funcion</span></div>
+                <div class="r-item mid"><span class="r-badge">R7</span><span class="r-name">Reutilizar con otro fin (Repurpose)</span><span class="r-desc">Usar el producto o sus partes con funcion diferente</span></div>
+                <div class="r-item low"><span class="r-badge">R8</span><span class="r-name">Reciclar (Recycle)</span><span class="r-desc">Procesar materiales para obtener materia prima</span></div>
+                <div class="r-item low"><span class="r-badge">R9</span><span class="r-name">Recuperar (Recover)</span><span class="r-desc">Incineracion con recuperacion de energia</span></div>
+            </div>
+
+            <div class="info-box">
+                <h4>Principio clave</h4>
+                <p>Cuanto mas corto es el bucle (R mas bajo), menor es la necesidad de insumos externos, mayor es la circularidad y mas preferible es la estrategia. R0-R2 son las mas deseables; R3-R7 alargan la vida util; R8-R9 son las menos circulares.</p>
+            </div>
+
+            <h3 id="modelos">1.4. Modelos teoricos clave</h3>
+
+            <h4>El Diagrama de la Mariposa (Butterfly Diagram)</h4>
+            <p>Desarrollado por la Ellen MacArthur Foundation, ilustra el flujo continuo de materiales en dos ciclos: el <strong>ciclo biologico</strong> (materiales que pueden devolverse a la biosfera) y el <strong>ciclo tecnico</strong> (materiales que se mantienen en circulacion mediante reutilizacion, reparacion, reacondicionamiento y refabricacion).</p>
+
+            <p>Otras escuelas de pensamiento complementarias:</p>
+            <ul>
+                <li><strong>Ecologia Industrial</strong> (Graedel y Allenby, 1995): procesos de circuito cerrado donde los residuos se convierten en insumos.</li>
+                <li><strong>Biomimesis</strong> (Janine Benyus, 1997): inspiracion en la naturaleza para disenar sistemas resilientes.</li>
+                <li><strong>Capitalismo Natural</strong> (Lovins, Lovins y Hawken, 1999): negocios rentables que restauran el capital natural.</li>
+                <li><strong>Economia Azul</strong> (Gunter Pauli, 2010): sistemas en cascada donde el residuo se convierte en insumo.</li>
+            </ul>
+
+            <h3 id="relevancia">1.5. Relevancia a nivel global y europeo</h3>
+
+            <p>La UE se ha posicionado como lider global en legislacion circular: en 2015 aprobo su primer Plan de Accion de Economia Circular, y en 2020 lanzo un segundo plan como pilar central del Pacto Verde Europeo. En agosto de 2025, la Comision Europea abrio la consulta publica para una futura Ley de Economia Circular de la UE.</p>
+
+            <div class="stats-grid">
+                <div class="stat-card green">
+                    <div class="stat-value">0,5%</div>
+                    <div class="stat-label">Aumento estimado del PIB europeo</div>
+                </div>
+                <div class="stat-card blue">
+                    <div class="stat-value">700.000</div>
+                    <div class="stat-label">Nuevos empleos estimados</div>
+                </div>
+                <div class="stat-card gold">
+                    <div class="stat-value">2008</div>
+                    <div class="stat-label">Ley de EC en China</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">2000</div>
+                    <div class="stat-label">Basic Act de Japon</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCION 2: EVOLUCION HISTORICA -->
+        <section class="section" id="evolucion">
+            <h2><span class="section-number">2</span> La Economia Circular en Espana: Evolucion Historica (1997-2026)</h2>
+
+            <p>La historia de la economia circular en Espana es un proceso gradual que se inicia con las primeras leyes de gestion de residuos en los anos noventa, se consolida en la primera decada del siglo XXI y se acelera notablemente a partir de 2015.</p>
+
+            <h3 id="noventa">2.1. Primeras iniciativas: la decada de los noventa</h3>
+
+            <p>En 1982 se instalo el primer contenedor de vidrio en Madrid, y en 1988 se creo <strong>Ecoembes</strong>. Dos leyes fundamentales sentaron las bases:</p>
+
+            <div class="info-box">
+                <h4>Ley 11/1997, de Envases y Residuos de Envases</h4>
+                <p>Transpuso la Directiva europea 94/62/CE e impulso la creacion de los Sistemas Integrados de Gestion (SIG), dando lugar al inicio de actividades de Ecoembes y Ecovidrio en 1998.</p>
+            </div>
+
+            <div class="info-box">
+                <h4>Ley 10/1998, de Residuos</h4>
+                <p>Primera ley basica integral de residuos en Espana. Establecio el regimen juridico de produccion y gestion de residuos y asigno a las comunidades autonomas la competencia de elaborar planes autonomicos.</p>
+            </div>
+
+            <h3 id="consolidacion">2.2. Consolidacion del marco regulatorio (2000-2010)</h3>
+
+            <p>El <strong>Plan Nacional Integrado de Residuos (PNIR) 2008-2015</strong>, aprobado el 26 de diciembre de 2008, fue el primer plan que integro todos los flujos de residuos. Se transpuso la Directiva 2008/98/CE (Directiva Marco de Residuos), que establecio la jerarquia de residuos vigente: prevencion, reutilizacion, reciclado, valorizacion energetica y eliminacion.</p>
+
+            <h3 id="aceleracion">2.3. Aceleracion normativa y estrategica (2010-2020)</h3>
+
+            <p>Esta decada marca un punto de inflexion en la ambicion normativa espanola.</p>
+
+            <h4>Ley 22/2011, de Residuos y Suelos Contaminados</h4>
+            <p>Consagro legalmente la jerarquia de residuos, establecio el objetivo de reciclar el 50% de los residuos domesticos en 2020 y reforzo la responsabilidad ampliada del productor.</p>
+
+            <h4>PEMAR 2016-2022</h4>
+            <p>Su objetivo final era convertir a Espana en una sociedad eficiente en el uso de recursos. El punto de partida: en 2012 Espana reciclaba solo el <strong>29%</strong> de sus residuos municipales.</p>
+
+            <h4>Pacto por una Economia Circular (septiembre 2017)</h4>
+            <p>Firmado inicialmente por 55 organizaciones. Desde entonces, <strong>359 entidades</strong> se han adherido al Pacto.</p>
+
+            <h4>Estrategia Espana Circular 2030 (junio 2020)</h4>
+            <p>Objetivos ambiciosos para 2030 respecto a 2010:</p>
+            <ul>
+                <li>Reducir un <strong>30%</strong> el consumo nacional de materiales en relacion con el PIB</li>
+                <li>Reducir un <strong>15%</strong> la generacion de residuos</li>
+                <li>Reducir un <strong>50%</strong> el desperdicio alimentario per capita</li>
+                <li>Incrementar la reutilizacion hasta el <strong>10%</strong> de los residuos municipales</li>
+                <li>Mejorar un <strong>10%</strong> la eficiencia en el uso del agua</li>
+                <li>Reducir la emision de GEI por debajo de 10 Mt de CO&#8322;eq</li>
+            </ul>
+
+            <h3 id="transformadora">2.4. Legislacion transformadora (2020-2026)</h3>
+
+            <p>El periodo de mayor intensidad regulatoria en materia de economia circular en Espana.</p>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value">1.529 M&euro;</div>
+                    <div class="stat-label">I Plan de Accion 2021-2023</div>
+                </div>
+                <div class="stat-card blue">
+                    <div class="stat-value">492 M&euro;</div>
+                    <div class="stat-label">PERTE de Economia Circular</div>
+                </div>
+                <div class="stat-card green">
+                    <div class="stat-value">499 M&euro;</div>
+                    <div class="stat-label">Recaudacion impuesto plastico 2023</div>
+                </div>
+                <div class="stat-card gold">
+                    <div class="stat-value">102</div>
+                    <div class="stat-label">Proyectos seleccionados PERTE</div>
+                </div>
+            </div>
+
+            <div class="info-box warning">
+                <h4>SDDR &mdash; Sistema de Deposito, Devolucion y Retorno</h4>
+                <p>Al no alcanzarse el objetivo del 70% de recogida de botellas de plastico (en 2023 solo se logro el 41,3%), se activo la clausula de la Ley 7/2022 que obliga a implantar el SDDR. Entrara en funcionamiento el <strong>22 de noviembre de 2026</strong>, con el objetivo de recuperar mas del 90% de los envases de bebidas.</p>
+            </div>
+
+            <h3 id="sectores">2.5. Evolucion por sectores industriales</h3>
+
+            <h4>Construccion</h4>
+            <p>Representa el 6,5% del PIB, consume el 40% de los recursos y emite el 35% de los GEI. Espana es la 4.&ordf; peor posicionada en la UE en recuperacion de RCD: el 54% va a vertedero. Desde enero de 2024 es obligatoria la demolicion selectiva.</p>
+
+            <h4>Textil</h4>
+            <p>Sector clave del PERTE. Desde enero de 2025 es obligatoria la recogida separada de residuos textiles y se ha prohibido la destruccion de excedentes no vendidos.</p>
+
+            <h4>Agroalimentario</h4>
+            <p>La Ley 17/2023 de prevencion de perdidas y desperdicio alimentario establece obligaciones especificas para los operadores de la cadena alimentaria.</p>
+
+            <h4>Plastico y envases</h4>
+            <p>Tasa de reciclaje estancada en el 41,2%. El impuesto al plastico (0,45 &euro;/kg) y la implantacion del SDDR en 2026 buscan transformar el sector.</p>
+
+            <h3 id="ccaa">2.6. El papel de las comunidades autonomas</h3>
+
+            <p>Las diferencias entre comunidades autonomas son muy significativas:</p>
+
+            <div class="stats-grid">
+                <div class="stat-card green">
+                    <div class="stat-value">66%</div>
+                    <div class="stat-label">La Rioja (tasa reciclaje)</div>
+                </div>
+                <div class="stat-card green">
+                    <div class="stat-value">57%</div>
+                    <div class="stat-label">Cataluna</div>
+                </div>
+                <div class="stat-card blue">
+                    <div class="stat-value">55%</div>
+                    <div class="stat-label">Pais Vasco</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">661 kg</div>
+                    <div class="stat-label">Baleares (per capita)</div>
+                </div>
+            </div>
+
+            <p>Comunidades con marcos legislativos propios: Madrid (Ley 1/2024), Cataluna (impuesto sobre vertedero), Navarra (Agenda EC 2030), Baleares, Galicia, Castilla-La Mancha, Andalucia, Aragon y Canarias.</p>
+
+            <h3 id="datos">2.7. Datos y estadisticas clave</h3>
+
+            <div class="info-box danger">
+                <h4>Tasa de circularidad: 7,4% (2024)</h4>
+                <p>Casi 5 puntos porcentuales por debajo de la media de la UE (12,2%) y en su valor mas bajo en una decada. Lideres: Paises Bajos (32,7%), Belgica (22,7%), Italia (21,6%). Objetivo UE 2030: 23,2%.</p>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr><th>Ano</th><th>Espana</th><th>Media UE</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>2015</td><td>7,6%</td><td>11,2%</td></tr>
+                        <tr><td>2023</td><td>8,5%</td><td>11,8%</td></tr>
+                        <tr><td>2024</td><td>7,4%</td><td>12,2%</td></tr>
+                    </tbody>
+                </table>
+                <p class="table-caption">Tabla 3. Evolucion de la tasa de circularidad. Fuente: Eurostat / Ambientum.</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value">22,4 Mt</div>
+                    <div class="stat-label">Residuos municipales 2023</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">464 kg</div>
+                    <div class="stat-label">Per capita/ano</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">223 kg</div>
+                    <div class="stat-label">En vertedero (2x media UE)</div>
+                </div>
+                <div class="stat-card green">
+                    <div class="stat-value">3,53 &euro;/kg</div>
+                    <div class="stat-label">Productividad recursos (>UE)</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCION 3: MARCO LEGISLATIVO -->
+        <section class="section" id="legislacion">
+            <h2><span class="section-number">3</span> Marco Legislativo Vigente</h2>
+
+            <h3 id="leg-eu">3.1. Legislacion europea aplicable</h3>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr><th>Directiva</th><th>Modifica</th><th>Contenido principal</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>(UE) 2018/851</td><td>Directiva Marco Residuos</td><td>Reciclaje municipal: 55% (2025), 60% (2030), 65% (2035)</td></tr>
+                        <tr><td>(UE) 2018/852</td><td>Directiva Envases</td><td>Reciclaje 65% envases (2025) y 70% (2030)</td></tr>
+                        <tr><td>(UE) 2018/850</td><td>Directiva Vertederos</td><td>Max. 10% residuos municipales en vertedero (2035)</td></tr>
+                        <tr><td>(UE) 2018/849</td><td>Vehiculos, pilas y RAEE</td><td>Actualizacion objetivos recogida y reciclaje</td></tr>
+                    </tbody>
+                </table>
+                <p class="table-caption">Tabla 4. Directivas del Paquete de Economia Circular. Elaboracion propia.</p>
+            </div>
+
+            <h4>Pacto Verde Europeo (2019)</h4>
+            <p>Hoja de ruta para que Europa sea el primer continente climaticamente neutro en 2050.</p>
+
+            <h4>Reglamento de Ecodiseno &mdash; ESPR (2024)</h4>
+            <p>Reglamento (UE) 2024/1781. Introduce el <strong>Pasaporte Digital del Producto (DPP)</strong> y prohibe la destruccion de productos no vendidos desde julio de 2026.</p>
+
+            <h4>Directiva de Plasticos de Un Solo Uso (2019)</h4>
+            <p>Prohibe bastoncillos, cubiertos, platos, pajitas y recipientes de poliestireno expandido. Objetivos: 77% recogida botellas PET en 2025, 90% en 2029.</p>
+
+            <h4>Reglamento PPWR (2025)</h4>
+            <p>Reglamento (UE) 2025/40, aplicacion desde agosto de 2026. Todos los envases reciclables para 2030. Prohibe PFAS en envases alimentarios.</p>
+
+            <h3 id="leg-es">3.2. Legislacion espanola en vigor</h3>
+
+            <div class="info-box">
+                <h4>Ley 7/2022 &mdash; Norma central del marco espanol</h4>
+                <p>Ley de Residuos y Suelos Contaminados para una Economia Circular. Principales disposiciones:</p>
+                <ul>
+                    <li>Jerarquia de residuos reforzada</li>
+                    <li>Objetivos nacionales: 55% (2025), 60% (2030), 65% (2035)</li>
+                    <li>Maximo 10% en vertedero para 2035</li>
+                    <li>Recogida separada obligatoria de biorresiduos (junio 2022)</li>
+                    <li>Recogida separada textil obligatoria (diciembre 2024)</li>
+                    <li>Prohibicion plasticos de un solo uso</li>
+                    <li>Tasas municipales de residuos (desde abril 2025)</li>
+                    <li>Impuesto al plastico: 0,45 &euro;/kg</li>
+                    <li>Impuesto sobre deposito en vertedero</li>
+                </ul>
+            </div>
+
+            <h4>Real Decreto 1055/2022, de Envases</h4>
+            <p>Extiende la Responsabilidad Ampliada del Productor (RAP) a envases industriales y comerciales. Objetivos: reduccion del 13% en peso para 2025 y del 15% para 2030.</p>
+
+            <h4>Responsabilidad Ampliada del Productor (RAP)</h4>
+            <p>Se aplica a: envases domesticos, industriales y comerciales; RAEE; pilas y acumuladores; neumaticos; aceites industriales; vehiculos al final de su vida util; y textiles (desde diciembre 2024).</p>
+
+            <h3 id="cumplimiento">3.3. Estado de cumplimiento de Espana</h3>
+
+            <div class="info-box danger">
+                <h4>Espana: riesgo de incumplimiento</h4>
+                <p>La Agencia Europea de Medio Ambiente ha identificado a Espana como uno de los 18 Estados miembros con riesgo de no alcanzar los objetivos para 2025.</p>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr><th>Indicador</th><th>Dato Espana</th><th>Objetivo UE</th><th>Estado</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Reciclaje municipal (2023)</td><td>~41%</td><td>55% en 2025</td><td style="color: #c62828; font-weight: bold;">Incumplimiento previsible</td></tr>
+                        <tr><td>Deposito en vertedero</td><td>~50% (223 kg/cap)</td><td>Max. 10% en 2035</td><td style="color: #c62828; font-weight: bold;">Muy lejos del objetivo</td></tr>
+                        <tr><td>Tasa circularidad (2024)</td><td>7,4%</td><td>23,2% en 2030</td><td style="color: #c62828; font-weight: bold;">Muy por debajo</td></tr>
+                        <tr><td>Productividad recursos</td><td>3,53 &euro;/kg</td><td>Mejora continua</td><td style="color: #2e7d32; font-weight: bold;">Superior a media UE</td></tr>
+                    </tbody>
+                </table>
+                <p class="table-caption">Tabla 5. Estado de cumplimiento de Espana. Fuentes: Eurostat, COTEC, INE.</p>
+            </div>
+
+            <div class="info-box warning">
+                <h4>Problema metodologico a partir de 2027</h4>
+                <p>Los residuos organicos tratados mediante plantas de tratamiento biologico mecanico (TMB) dejaran de computarse como reciclaje. Si Espana no incrementa la recogida selectiva de biorresiduos, sus estadisticas podrian descender aun mas.</p>
+            </div>
+        </section>
+
+        <!-- SECCION 4: CONCLUSIONES -->
+        <section class="section" id="conclusiones">
+            <h2><span class="section-number">4</span> Conclusiones: Logros y Areas de Mejora</h2>
+
+            <p>Espana ha recorrido un camino significativo, transitando desde unas primeras leyes de gestion de residuos en los noventa hasta un marco normativo entre los mas ambiciosos de Europa. Sin embargo, existe un <strong>desfase preocupante entre la ambicion legislativa y los resultados sobre el terreno</strong>.</p>
+
+            <div class="comparison">
+                <div class="comparison-box positive">
+                    <h4 style="color: #2e7d32;">Lo que Espana hace bien</h4>
+                    <ul>
+                        <li><strong>Marco normativo robusto</strong> alineado con la UE</li>
+                        <li><strong>Productividad de recursos:</strong> 3,53 &euro;/kg (superior a media UE)</li>
+                        <li><strong>Reduccion huella material:</strong> de 13,47 t (2010) a 7,98 t (2023) per capita</li>
+                        <li><strong>Concienciacion ciudadana:</strong> del 11,4% (2017) al 59,9% (2023)</li>
+                        <li><strong>Cultura de reparacion:</strong> 1.112 &euro;/hogar en 2023</li>
+                        <li><strong>Referencia europea</strong> en reutilizacion de aguas residuales</li>
+                    </ul>
+                </div>
+                <div class="comparison-box negative">
+                    <h4 style="color: #c62828;">Lo que debe mejorar</h4>
+                    <ul>
+                        <li><strong>Reciclaje municipal:</strong> 41% vs. 55% objetivo 2025</li>
+                        <li><strong>Excesiva dependencia vertederos:</strong> 50% de residuos, 223 kg/cap</li>
+                        <li><strong>Tasa circularidad:</strong> 7,4% vs. 23,2% objetivo 2030</li>
+                        <li><strong>Brecha legislacion-ejecucion:</strong> implementacion desigual</li>
+                        <li><strong>Monetizacion limitada</strong> por parte de empresas</li>
+                        <li><strong>Inversion insuficiente</strong> en infraestructuras</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>4.3. Recomendaciones</h3>
+            <ol>
+                <li><strong>Gobernanza multinivel:</strong> reforzar apoyo tecnico y financiero a entidades locales.</li>
+                <li><strong>Inversion masiva en infraestructuras:</strong> recogida selectiva, compostaje y plantas de reciclaje avanzado.</li>
+                <li><strong>Estrategia nacional de datos:</strong> seguimiento en tiempo real de gestion de residuos.</li>
+                <li><strong>Transformacion de modelos de negocio:</strong> servitizacion, alquiler y reparacion.</li>
+                <li><strong>Pedagogia ciudadana:</strong> consolidar el cambio de habitos de consumo.</li>
+                <li><strong>Anticipacion regulatoria:</strong> prepararse para ESPR y PPWR (2026).</li>
+                <li><strong>Reduccion del vertido:</strong> incentivos fiscales mas potentes.</li>
+            </ol>
+
+            <blockquote>
+                El reto no es ya legislativo sino de implementacion: pasar de las leyes a los hechos.
+            </blockquote>
+        </section>
+
+        <!-- SECCION 5: BIBLIOGRAFIA -->
+        <section class="section" id="bibliografia">
+            <h2><span class="section-number">5</span> Bibliografia y Fuentes</h2>
+
+            <h4>Legislacion espanola</h4>
+            <ul class="bib-list">
+                <li><span class="bib-tag">Ley</span> Ley 11/1997, de 24 de abril, de Envases y Residuos de Envases. BOE num. 99.</li>
+                <li><span class="bib-tag">Ley</span> Ley 10/1998, de 21 de abril, de Residuos. BOE num. 96.</li>
+                <li><span class="bib-tag">Ley</span> Ley 22/2011, de 28 de julio, de Residuos y Suelos Contaminados. BOE num. 181.</li>
+                <li><span class="bib-tag">Ley</span> Ley 7/2022, de 8 de abril, de Residuos y Suelos Contaminados para una Economia Circular. BOE num. 85.</li>
+                <li><span class="bib-tag">Ley</span> Ley 17/2023, de 17 de mayo, para la prevencion de las perdidas y el desperdicio alimentario. BOE num. 119.</li>
+                <li><span class="bib-tag">RD</span> Real Decreto 1055/2022, de 27 de diciembre, de envases y residuos de envases. BOE num. 311.</li>
+                <li><span class="bib-tag">Plan</span> PEMAR 2016-2022. Resolucion de 16 de noviembre de 2015. BOE num. 297.</li>
+                <li><span class="bib-tag">Plan</span> PEMAR 2025-2035. BOE-A-2026-606.</li>
+            </ul>
+
+            <h4>Legislacion europea</h4>
+            <ul class="bib-list">
+                <li><span class="bib-tag">Dir.</span> Directiva (UE) 2018/850 sobre vertederos de residuos.</li>
+                <li><span class="bib-tag">Dir.</span> Directiva (UE) 2018/851 que modifica la Directiva 2008/98/CE sobre los residuos.</li>
+                <li><span class="bib-tag">Dir.</span> Directiva (UE) 2018/852 que modifica la Directiva 94/62/CE relativa a los envases.</li>
+                <li><span class="bib-tag">Dir.</span> Directiva (UE) 2019/904 sobre plasticos de un solo uso.</li>
+                <li><span class="bib-tag">Reg.</span> Reglamento (UE) 2024/1781 de ecodiseno para productos sostenibles (ESPR).</li>
+                <li><span class="bib-tag">Reg.</span> Reglamento (UE) 2025/40 sobre envases y residuos de envases (PPWR).</li>
+            </ul>
+
+            <h4>Documentos institucionales</h4>
+            <ul class="bib-list">
+                <li><span class="bib-tag">CE</span> Comision Europea (2020). Nuevo Plan de Accion para la Economia Circular. COM(2020) 98 final.</li>
+                <li><span class="bib-tag">MITERD</span> Estrategia Espana Circular 2030 (2020).</li>
+                <li><span class="bib-tag">MITERD</span> I Plan de Accion de Economia Circular 2021-2023.</li>
+                <li><span class="bib-tag">Gob.</span> PERTE de Economia Circular (2022).</li>
+            </ul>
+
+            <h4>Obras academicas y de referencia</h4>
+            <ul class="bib-list">
+                <li><span class="bib-tag">Libro</span> Boulding, K.E. (1966). &laquo;The Economics of the Coming Spaceship Earth&raquo;.</li>
+                <li><span class="bib-tag">Libro</span> McDonough, W. y Braungart, M. (2002). <em>Cradle to Cradle: Remaking the Way We Make Things</em>.</li>
+                <li><span class="bib-tag">Libro</span> Pearce, D.W. y Turner, R.K. (1990). <em>Economics of Natural Resources and the Environment</em>.</li>
+                <li><span class="bib-tag">Libro</span> Stahel, W.R. (2010). <em>The Performance Economy</em> (2.&ordf; ed.).</li>
+                <li><span class="bib-tag">Libro</span> Benyus, J.M. (1997). <em>Biomimicry: Innovation Inspired by Nature</em>.</li>
+                <li><span class="bib-tag">Libro</span> Pauli, G. (2010). <em>The Blue Economy</em>.</li>
+            </ul>
+
+            <h4>Informes y datos</h4>
+            <ul class="bib-list">
+                <li><span class="bib-tag">Informe</span> COTEC (2025). V Informe sobre la situacion de la Economia Circular en Espana.</li>
+                <li><span class="bib-tag">Informe</span> Ellen MacArthur Foundation (2012-2014). <em>Towards the Circular Economy</em>, vols. I-III.</li>
+                <li><span class="bib-tag">Informe</span> Fundacion Economia Circular (2025). Avances, frenos y el desafio de Espana.</li>
+                <li><span class="bib-tag">Datos</span> Eurostat. Tasa de uso circular de materiales (indicador cei_srm030).</li>
+                <li><span class="bib-tag">Datos</span> INE (2024). Estadistica sobre recogida y tratamiento de residuos, ano 2023.</li>
+                <li><span class="bib-tag">Informe</span> KPMG (2026). Transicion circular: cambios regulatorios 2026.</li>
+            </ul>
+        </section>
+
+        <!-- ANEXO: CRONOLOGIA -->
+        <section class="section" id="cronologia">
+            <h2>Anexo: Cronologia de la Economia Circular en Espana</h2>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <span class="timeline-year">1982</span>
+                    <div class="timeline-text">Primer contenedor de vidrio en Madrid</div>
+                </div>
+                <div class="timeline-item">
+                    <span class="timeline-year">1988</span>
+                    <div class="timeline-text">Creacion de Ecoembes</div>
+                </div>
+                <div class="timeline-item">
+                    <span class="timeline-year">1997</span>
+                    <div class="timeline-text">Ley 11/1997 de Envases y Residuos de Envases; nacimiento de los SIG</div>
+                </div>
+                <div class="timeline-item">
+                    <span class="timeline-year">1998</span>
+                    <div class="timeline-text">Ley 10/1998 de Residuos; inicio de actividades de Ecoembes y Ecovidrio</div>
+                </div>
+                <div class="timeline-item">
+                    <span class="timeline-year">2008</span>
+                    <div class="timeline-text">Aprobacion del PNIR 2008-2015</div>
+                </div>
+                <div class="timeline-item">
+                    <span class="timeline-year">2011</span>
+                    <div class="timeline-text">Ley 22/2011 de Residuos y Suelos Contaminados</div>
+                </div>
+                <div class="timeline-item">
+                    <span class="timeline-year">2015</span>
+                    <div class="timeline-text">Aprobacion del PEMAR 2016-2022</div>
+                </div>
+                <div class="timeline-item">
+                    <span class="timeline-year">2017</span>
+                    <div class="timeline-text">Pacto por una Economia Circular (55 firmantes iniciales)</div>
+                </div>
+                <div class="timeline-item">
+                    <span class="timeline-year">2018</span>
+                    <div class="timeline-text">Paquete de Economia Circular de la UE (4 directivas)</div>
+                </div>
+                <div class="timeline-item">
+                    <span class="timeline-year">2020</span>
+                    <div class="timeline-text">Aprobacion de la Estrategia Espana Circular 2030</div>
+                </div>
+                <div class="timeline-item">
+                    <span class="timeline-year">2021</span>
+                    <div class="timeline-text">I Plan de Accion de Economia Circular (1.529 M&euro;, 116 medidas)</div>
+                </div>
+                <div class="timeline-item">
+                    <span class="timeline-year">2022</span>
+                    <div class="timeline-text">Ley 7/2022; PERTE de EC (492 M&euro;); RD 1055/2022 de envases</div>
+                </div>
+                <div class="timeline-item">
+                    <span class="timeline-year">2023</span>
+                    <div class="timeline-text">Impuesto al plastico (0,45 &euro;/kg); Ley 17/2023 desperdicio alimentario</div>
+                </div>
+                <div class="timeline-item">
+                    <span class="timeline-year">2024</span>
+                    <div class="timeline-text">Demolicion selectiva obligatoria; Ley 1/2024 EC Madrid</div>
+                </div>
+                <div class="timeline-item">
+                    <span class="timeline-year">2025</span>
+                    <div class="timeline-text">Recogida separada de textiles obligatoria; PEMAR 2025-2035 aprobado</div>
+                </div>
+                <div class="timeline-item">
+                    <span class="timeline-year">2026</span>
+                    <div class="timeline-text">Implantacion del SDDR (22 de noviembre); aplicacion del PPWR y ESPR</div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="footer-logo">
+        <svg width="40" height="40" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="50" r="46" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="2"/>
+            <text x="50" y="42" text-anchor="middle" font-size="28" font-weight="bold" fill="rgba(255,255,255,0.8)" font-family="serif">US</text>
+            <text x="50" y="60" text-anchor="middle" font-size="8" fill="rgba(255,255,255,0.5)" font-family="sans-serif">SEVILLA</text>
+        </svg>
+    </div>
+    <p><strong>Universidad de Sevilla</strong> &mdash; Facultad de Ciencias Economicas y Empresariales</p>
+    <p>Trabajo de Fin de Grado &mdash; Curso Academico 2025-2026</p>
+    <p style="margin-top: 8px; font-size: 0.8rem; opacity: 0.6;">La Economia Circular en Espana: Evolucion Historica, Legislacion y Desafios (2000-2026)</p>
+    <div class="footer-links">
+        <a href="#introduccion">Introduccion</a>
+        <a href="#evolucion">Evolucion</a>
+        <a href="#legislacion">Legislacion</a>
+        <a href="#conclusiones">Conclusiones</a>
+        <a href="#cronologia">Cronologia</a>
+    </div>
+</footer>
+
+<!-- Back to top button -->
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Volver arriba">&uarr;</button>
+
+<script>
+    // Progress bar
+    window.addEventListener('scroll', () => {
+        const winScroll = document.documentElement.scrollTop;
+        const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const scrolled = (winScroll / height) * 100;
+        document.getElementById('progressBar').style.width = scrolled + '%';
+
+        // Back to top visibility
+        const btn = document.getElementById('backToTop');
+        if (winScroll > 400) {
+            btn.classList.add('visible');
+        } else {
+            btn.classList.remove('visible');
+        }
+    });
+
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
